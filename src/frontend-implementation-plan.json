@@ -1,0 +1,502 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Left2Lift AI-Powered Food Redistribution Platform - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement user authentication with Internet Identity and role selection flow for four distinct roles: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, and Admin",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "First-time users can select their role from four options: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, Admin",
+        "User role is stored in backend and persists across sessions",
+        "Each role has appropriate access controls to their respective dashboards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RoleSelectionModal.tsx",
+          "operation": "create",
+          "description": "Create role selection modal component that displays on first login when user profile is null. Include four role options (Hotel/Restaurant, NGO/Trust, Delivery Volunteer, Admin) with descriptions. On selection, call saveCallerUserProfile with the chosen role. Use the authorization component's profile setup pattern. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add authentication check using useInternetIdentity hook from the authorization component. Show RoleSelectionModal when user is authenticated but has no profile (useGetCallerUserProfile returns null). Route users to appropriate dashboards based on their role after profile is created. Implement role-based routing for Hotel, NGO, Volunteer, and Admin panels. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's LoginButton pattern. Handle authentication state with useInternetIdentity hook, clear query cache on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook wrapping getCallerUserProfile query using React Query and useActor. Implement proper loading state handling to prevent profile setup modal flash. Return isLoading, isFetched, and userProfile. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create mutation hook for saveCallerUserProfile using React Query. Invalidate currentUserProfile query on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create Hotel Panel with food upload form capturing food details: type, quantity, cooking time, storage condition, and pickup deadline",
+      "acceptanceCriteria": [
+        "Hotel users see a food upload form with all required fields",
+        "Food type dropdown includes at least 10 common food categories",
+        "Quantity accepts numeric input with kilogram unit",
+        "Time since cooked accepts numeric input in hours",
+        "Storage condition dropdown has three options: Refrigerated, Room Temperature, Hot",
+        "Pickup deadline uses date-time picker",
+        "Form submissions are saved to backend with hotel ID and timestamp"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/hotel/FoodUploadForm.tsx",
+          "operation": "create",
+          "description": "Create food upload form with fields: food type dropdown (Rice, Curry, Bread, Desserts, Meat, Vegetables, Dairy, Seafood, Beverages - matching FoodType enum), quantity in kg (number input), hours since cooked (number input), storage condition dropdown (Refrigerated, Room Temperature, Hot - matching StorageCondition enum), and pickup deadline (datetime-local input). Use React Hook Form for validation. On submit, call submitFoodDonation mutation."
+        },
+        {
+          "path": "frontend/src/pages/HotelPanel.tsx",
+          "operation": "create",
+          "description": "Create Hotel Panel page including FoodUploadForm component and hotel donation history section. Restrict access to users with hotel role using authorization guards. Display success/error messages after form submission."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitFoodDonation.ts",
+          "operation": "create",
+          "description": "Create mutation hook for submitFoodDonation backend method. Accept FoodDonation input, return donationId. Invalidate hotel donations query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /hotel pointing to HotelPanel page. Ensure route is protected and only accessible to authenticated users with hotel role."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Display AI spoilage prediction results after hotel submits food donation, showing warnings for unsafe food and remaining safe hours for safe food",
+      "acceptanceCriteria": [
+        "Spoilage prediction runs automatically after food upload form submission",
+        "If prediction returns 'Unsafe', display warning message to hotel user",
+        "Unsafe donations are not added to available listings",
+        "If prediction returns 'Safe', show remaining safe hours to hotel user",
+        "Safe donations proceed to NGO matching step"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/hotel/SpoilagePredictionResult.tsx",
+          "operation": "create",
+          "description": "Create component to display spoilage prediction results. Show safety status (Safe/Unsafe) with appropriate styling. For safe food, display remaining safe hours prominently. For unsafe food, show warning message explaining food cannot be donated. Accept SpoilagePrediction object as prop."
+        },
+        {
+          "path": "frontend/src/components/hotel/FoodUploadForm.tsx",
+          "operation": "modify",
+          "description": "After successful submitFoodDonation, fetch the created donation using getDonation query to retrieve spoilage prediction. Display SpoilagePredictionResult component with the prediction data. Show success state for safe donations and warning state for unsafe ones."
+        },
+        {
+          "path": "frontend/src/hooks/useGetDonation.ts",
+          "operation": "create",
+          "description": "Create query hook for getDonation backend method. Accept donationId parameter, return FoodDonation object with spoilagePrediction field."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create NGO registration flow capturing organization name, location coordinates, food type preferences, and daily capacity",
+      "acceptanceCriteria": [
+        "NGO users can register with organization name",
+        "Address input converts to latitude/longitude coordinates",
+        "Food type preferences allow multi-select from same categories as hotel form",
+        "Capacity field accepts numeric input in kilograms per day",
+        "NGO profile is stored in backend with all details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ngo/NGORegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create NGO registration form with fields: organization name, address (text input with note that coordinates will be estimated), latitude and longitude (number inputs), food type preferences (multi-select checkboxes matching FoodType enum), capacity kg per day (number input), and contact (text input). Use React Hook Form. On submit, call registerNGO mutation with NGOProfile data."
+        },
+        {
+          "path": "frontend/src/pages/NGOSetup.tsx",
+          "operation": "create",
+          "description": "Create NGO setup page displaying NGORegistrationForm. Show this page to users with NGO role who haven't completed registration yet (getNGOProfile returns null). Redirect to NGO panel after successful registration."
+        },
+        {
+          "path": "frontend/src/hooks/useRegisterNGO.ts",
+          "operation": "create",
+          "description": "Create mutation hook for registerNGO backend method. Accept NGOProfile input. Invalidate NGO profile query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetNGOProfile.ts",
+          "operation": "create",
+          "description": "Create query hook for getNGOProfile backend method. Accept ngoId parameter, return NGOProfile or null."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /ngo-setup pointing to NGOSetup page. Add conditional logic to redirect NGO users to setup page if their profile doesn't exist, otherwise to NGO panel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create NGO Panel displaying incoming matched food donation requests with accept/reject actions",
+      "acceptanceCriteria": [
+        "NGO users see a list of food donations matched to their organization",
+        "Each donation displays food type, quantity, remaining safe hours, hotel name, and pickup address",
+        "Each donation has Accept and Reject action buttons",
+        "Clicking Accept updates donation status to 'Accepted' in backend",
+        "Clicking Reject updates donation status to 'Rejected' and triggers re-matching to another NGO",
+        "Accepted donations move to 'In Progress' section",
+        "Rejected donations disappear from NGO's view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ngo/DonationRequestCard.tsx",
+          "operation": "create",
+          "description": "Create donation request card component displaying food details (type, quantity, remaining safe hours from spoilagePrediction), hotel name (fetch using getHotelProfile), and pickup address. Include Accept and Reject buttons that call updateDonationStatus mutation with appropriate status. Disable buttons while mutation is pending."
+        },
+        {
+          "path": "frontend/src/pages/NGOPanel.tsx",
+          "operation": "create",
+          "description": "Create NGO Panel page with two sections: Pending Requests (status=pending, matchedNGO=current user) and In Progress (status=accepted or pickedUp, matchedNGO=current user). Fetch donations using getNGODonations query. Map donations to DonationRequestCard components. Restrict access to users with NGO role."
+        },
+        {
+          "path": "frontend/src/hooks/useGetNGODonations.ts",
+          "operation": "create",
+          "description": "Create query hook for getNGODonations backend method. Accept ngoId parameter, return array of FoodDonation objects."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateDonationStatus.ts",
+          "operation": "create",
+          "description": "Create mutation hook for updateDonationStatus backend method. Accept donationId and newStatus parameters. Invalidate NGO donations query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetHotelProfile.ts",
+          "operation": "create",
+          "description": "Create query hook for getHotelProfile backend method. Accept hotelId parameter, return HotelProfile or null."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /ngo pointing to NGOPanel page. Ensure route is protected and only accessible to authenticated users with NGO role who have completed registration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create Delivery Volunteer Panel showing assigned delivery tasks with pickup/delivery locations, route information, and status update buttons",
+      "acceptanceCriteria": [
+        "Delivery volunteer users see list of assigned delivery tasks",
+        "Each task shows pickup hotel address and delivery NGO address",
+        "Each task displays food type, quantity, and remaining safe hours",
+        "Each task shows calculated distance and estimated travel time",
+        "Tasks have 'Mark as Picked Up' button that updates status to 'In Transit'",
+        "Tasks have 'Mark as Delivered' button that updates status to 'Completed'"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+          "operation": "create",
+          "description": "Create delivery task card component displaying pickup address (from hotelProfile), delivery address (from ngoProfile), food details, remaining safe hours, and calculated distance/time (from donation route data). Include 'Mark as Picked Up' button (shows when status=accepted) and 'Mark as Delivered' button (shows when status=pickedUp). Call updateDonationStatus mutation on button clicks."
+        },
+        {
+          "path": "frontend/src/pages/VolunteerPanel.tsx",
+          "operation": "create",
+          "description": "Create Volunteer Panel page displaying assigned deliveries. Fetch using getVolunteerDeliveries query. Group by status: Assigned (status=accepted), In Transit (status=pickedUp), and Completed (status=delivered). Map to DeliveryTaskCard components. Restrict access to users with volunteer role."
+        },
+        {
+          "path": "frontend/src/hooks/useGetVolunteerDeliveries.ts",
+          "operation": "create",
+          "description": "Create query hook for getVolunteerDeliveries backend method. Accept volunteerId parameter, return array of FoodDonation objects where assignedVolunteer matches."
+        },
+        {
+          "path": "frontend/src/components/volunteer/VolunteerRegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create volunteer registration form with fields: name and contact. Use React Hook Form. On submit, call registerVolunteer mutation with DeliveryVolunteerProfile data."
+        },
+        {
+          "path": "frontend/src/pages/VolunteerSetup.tsx",
+          "operation": "create",
+          "description": "Create volunteer setup page displaying VolunteerRegistrationForm. Show to users with volunteer role who haven't completed registration (getVolunteerProfile returns null). Redirect to volunteer panel after successful registration."
+        },
+        {
+          "path": "frontend/src/hooks/useRegisterVolunteer.ts",
+          "operation": "create",
+          "description": "Create mutation hook for registerVolunteer backend method. Accept DeliveryVolunteerProfile input. Invalidate volunteer profile query on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetVolunteerProfile.ts",
+          "operation": "create",
+          "description": "Create query hook for getVolunteerProfile backend method. Accept volunteerId parameter, return DeliveryVolunteerProfile or null."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for /volunteer-setup (VolunteerSetup page) and /volunteer (VolunteerPanel page). Add conditional logic to redirect volunteer users to setup if profile doesn't exist."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Hotel Dashboard with analytics showing donation statistics, impact metrics, and donation history",
+      "acceptanceCriteria": [
+        "Hotel users see dashboard with summary statistics",
+        "Dashboard displays total number of donations submitted",
+        "Dashboard shows total kilograms donated (sum of all donations)",
+        "Dashboard shows number of completed deliveries",
+        "Dashboard calculates and displays estimated people fed (e.g., 1 person per 0.5 kg)",
+        "Dashboard includes a history table with date, food type, quantity, status for each donation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/hotel/HotelDashboard.tsx",
+          "operation": "create",
+          "description": "Create hotel dashboard component displaying analytics cards: total donations count, total kg donated (sum quantityKg), completed deliveries count (status=delivered), estimated people fed (total kg / 0.5). Below cards, display donation history table with columns: date (formatted timestamp), food type, quantity kg, status, remaining safe hours. Fetch data using getHotelDonations query."
+        },
+        {
+          "path": "frontend/src/hooks/useGetHotelDonations.ts",
+          "operation": "create",
+          "description": "Create query hook for getHotelDonations backend method. Accept hotelId parameter, return array of FoodDonation objects."
+        },
+        {
+          "path": "frontend/src/pages/HotelPanel.tsx",
+          "operation": "modify",
+          "description": "Add HotelDashboard component above FoodUploadForm. Use tab or section layout to organize dashboard analytics and upload form."
+        },
+        {
+          "path": "frontend/src/components/hotel/HotelRegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create hotel registration form with fields: name, address, latitude, longitude, and contact. Use React Hook Form. On submit, call registerHotel mutation with HotelProfile data."
+        },
+        {
+          "path": "frontend/src/pages/HotelSetup.tsx",
+          "operation": "create",
+          "description": "Create hotel setup page displaying HotelRegistrationForm. Show to users with hotel role who haven't completed registration (getHotelProfile returns null). Redirect to hotel panel after successful registration."
+        },
+        {
+          "path": "frontend/src/hooks/useRegisterHotel.ts",
+          "operation": "create",
+          "description": "Create mutation hook for registerHotel backend method. Accept HotelProfile input. Invalidate hotel profile query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /hotel-setup (HotelSetup page). Add conditional logic to redirect hotel users to setup if profile doesn't exist, otherwise to hotel panel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create NGO Dashboard with analytics showing received donations, people served, and donation history",
+      "acceptanceCriteria": [
+        "NGO users see dashboard with summary statistics",
+        "Dashboard displays total donations received count",
+        "Dashboard shows total kilograms received (sum of accepted donations)",
+        "Dashboard calculates estimated people served based on received quantity",
+        "Dashboard includes history table showing date, hotel source, food type, quantity, and delivery status"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ngo/NGODashboard.tsx",
+          "operation": "create",
+          "description": "Create NGO dashboard component displaying analytics cards: total donations received (status=accepted or delivered), total kg received (sum quantityKg for accepted/delivered), estimated people served (total kg / 0.5). Below cards, display donation history table with columns: date, hotel name (fetch using getHotelProfile), food type, quantity kg, delivery status. Fetch data using getNGODonations query."
+        },
+        {
+          "path": "frontend/src/pages/NGOPanel.tsx",
+          "operation": "modify",
+          "description": "Add NGODashboard component at top of page. Use tab or section layout to organize dashboard analytics and pending requests sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create Admin Panel with user management, food safety monitoring, and system-wide analytics dashboard",
+      "acceptanceCriteria": [
+        "Admin users see a user management section",
+        "User management displays list of all users with role, name, registration date",
+        "Admin can view full user profiles",
+        "Admin can deactivate user accounts",
+        "Food safety monitoring section lists all food donations with spoilage status",
+        "High-risk or unsafe donations are visually flagged",
+        "System analytics dashboard shows total food redistributed in kg",
+        "Dashboard shows total users count by role",
+        "Dashboard shows total completed deliveries",
+        "Dashboard shows calculated food waste reduced metric"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/UserManagementTable.tsx",
+          "operation": "create",
+          "description": "Create user management table component displaying all users from getAllUsers query. Show columns: principal (truncated), name, role, contact. Include view details button and deactivate button per user. Call deactivateUser mutation on deactivate action."
+        },
+        {
+          "path": "frontend/src/components/admin/FoodSafetyMonitoring.tsx",
+          "operation": "create",
+          "description": "Create food safety monitoring component listing all donations from getAllDonations query. Display donation ID, hotel, food type, safety status from spoilagePrediction, remaining safe hours. Visually flag unsafe donations with red/warning styling. Filter options for safety status."
+        },
+        {
+          "path": "frontend/src/components/admin/SystemAnalytics.tsx",
+          "operation": "create",
+          "description": "Create system analytics component displaying metrics from getSystemStats query: total food redistributed (sum all donation quantityKg where status=delivered), total users by role (totalHotels, totalNGOs, totalVolunteers), total completed deliveries (totalDelivered), food waste reduced (same as total redistributed). Use card layout for metrics."
+        },
+        {
+          "path": "frontend/src/pages/AdminPanel.tsx",
+          "operation": "create",
+          "description": "Create Admin Panel page with three sections: SystemAnalytics at top, UserManagementTable in middle, FoodSafetyMonitoring at bottom. Use tab layout to organize sections. Restrict access to users with admin role using authorization guards. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllUsers.ts",
+          "operation": "create",
+          "description": "Create query hook for getAllUsers backend method. Return array of [Principal, UserProfile] tuples."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllDonations.ts",
+          "operation": "create",
+          "description": "Create query hook for getAllDonations backend method. Return array of FoodDonation objects."
+        },
+        {
+          "path": "frontend/src/hooks/useGetSystemStats.ts",
+          "operation": "create",
+          "description": "Create query hook for getSystemStats backend method. Return system statistics object with user counts and donation metrics."
+        },
+        {
+          "path": "frontend/src/hooks/useDeactivateUser.ts",
+          "operation": "create",
+          "description": "Create mutation hook for deactivateUser backend method. Accept userId (Principal) parameter. Invalidate all users query on success."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /admin pointing to AdminPanel page. Ensure route is protected and only accessible to authenticated users with admin role. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement NGO feedback system for rating and commenting on completed food donations",
+      "acceptanceCriteria": [
+        "After delivery is marked complete, NGO can submit feedback",
+        "Feedback form includes star rating (1-5) for food quality",
+        "Feedback form includes text field for comments",
+        "Feedback is stored in backend linked to donation record",
+        "Hotel dashboard shows average rating from all received feedback",
+        "Individual donations show associated feedback in history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ngo/FeedbackForm.tsx",
+          "operation": "create",
+          "description": "Create feedback form component with star rating input (1-5 stars) and comment textarea. Accept donationId prop. On submit, call submitFeedback mutation with rating and comment. Show form only for donations with status=delivered that don't have feedback yet."
+        },
+        {
+          "path": "frontend/src/components/ngo/DonationRequestCard.tsx",
+          "operation": "modify",
+          "description": "Add FeedbackForm component below delivery details when donation status is delivered. Check if feedback exists using getFeedback query before showing form. Display existing feedback if present."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitFeedback.ts",
+          "operation": "create",
+          "description": "Create mutation hook for submitFeedback backend method. Accept donationId, rating (bigint 1-5), and comment parameters. Invalidate feedback and donation queries on success."
+        },
+        {
+          "path": "frontend/src/hooks/useGetFeedback.ts",
+          "operation": "create",
+          "description": "Create query hook for getFeedback backend method. Accept donationId parameter, return FeedbackRecord or null."
+        },
+        {
+          "path": "frontend/src/components/hotel/HotelDashboard.tsx",
+          "operation": "modify",
+          "description": "Add average rating metric to analytics cards. Fetch hotel feedbacks using getHotelFeedbacks query, calculate average from rating values. Display as star rating with numeric value. In donation history table, add feedback column showing rating and comment if available."
+        },
+        {
+          "path": "frontend/src/hooks/useGetHotelFeedbacks.ts",
+          "operation": "create",
+          "description": "Create query hook for getHotelFeedbacks backend method. Accept hotelId parameter, return array of FeedbackRecord objects."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Design cohesive visual theme with warm community-focused colors (greens and oranges), clean typography, and card-based layouts that reflect the platform's food waste reduction mission",
+      "acceptanceCriteria": [
+        "Color palette uses warm, community-focused colors like greens and oranges",
+        "Typography is clean and highly readable across all text sizes",
+        "Layout uses card-based components for organizing information",
+        "Icons are used consistently for food items, locations, and statistics",
+        "Design conveys empathy and clarity appropriate for social impact platform",
+        "Visual style is consistent across Hotel, NGO, Delivery, and Admin interfaces"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define custom CSS variables for the Left2Lift color palette: primary greens (sustainability theme), warm oranges (community warmth), neutral grays for text, and semantic colors for status (success green, warning orange, error red). Set base typography with clean sans-serif font stack. Establish spacing scale and border radius tokens for card-based layouts."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors matching the warm community palette: green-primary, orange-accent, gray-text shades. Configure card border radius and shadow utilities. Add custom spacing for consistent card padding and gaps. Ensure color system avoids blues and purples as per requirements."
+        },
+        {
+          "path": "frontend/src/components/shared/PageLayout.tsx",
+          "operation": "create",
+          "description": "Create shared page layout component with consistent header (logo from frontend/public/assets/generated/logo.dim_256x256.png, navigation, login button), main content area, and optional hero section. Apply theme colors and card-based structure. Use as wrapper for all panel pages."
+        },
+        {
+          "path": "frontend/src/components/shared/StatsCard.tsx",
+          "operation": "create",
+          "description": "Create reusable stats card component for displaying metrics across dashboards. Accept icon, label, value, and optional unit props. Use green/orange accent colors for emphasis. Apply consistent padding, border radius, and shadow from theme."
+        },
+        {
+          "path": "frontend/src/components/shared/icons.tsx",
+          "operation": "create",
+          "description": "Create icon components for consistent usage across the app: FoodIcon (utensils), LocationIcon (map pin), ClockIcon (time), ChartIcon (analytics), CheckIcon (success), AlertIcon (warning). Use SVG icons with theme colors. Export as named components."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with PageLayout component. Add hero section with background image frontend/public/assets/generated/hero-banner.dim_1200x600.png on landing/home route (if one exists) or attached to the first role-specific panel the user sees after login. Ensure consistent layout and navigation across all authenticated pages."
+        },
+        {
+          "path": "frontend/src/components/hotel/FoodUploadForm.tsx",
+          "operation": "modify",
+          "description": "Apply theme styling: use green primary color for submit button, orange accents for labels, card-based form container with shadow. Use food icon from icons.tsx for visual context. Ensure form inputs have consistent spacing and border radius."
+        },
+        {
+          "path": "frontend/src/components/hotel/HotelDashboard.tsx",
+          "operation": "modify",
+          "description": "Use StatsCard components for metrics display. Add background image frontend/public/assets/generated/hotel-dashboard-bg.dim_800x400.png as hero section background. Apply consistent card styling to history table. Use analytics icon from icons.tsx."
+        },
+        {
+          "path": "frontend/src/components/ngo/NGODashboard.tsx",
+          "operation": "modify",
+          "description": "Use StatsCard components for metrics display. Add background image frontend/public/assets/generated/ngo-dashboard-bg.dim_800x400.png as hero section background. Apply theme colors and card layouts consistent with overall design."
+        },
+        {
+          "path": "frontend/src/components/ngo/DonationRequestCard.tsx",
+          "operation": "modify",
+          "description": "Apply card styling with theme colors. Use location icon for addresses, clock icon for remaining hours, food icon for food type. Accept/reject buttons use green (accept) and gray (reject) colors. Add food safety icon frontend/public/assets/generated/food-safety-icon.dim_128x128.png to show spoilage status."
+        },
+        {
+          "path": "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+          "operation": "modify",
+          "description": "Apply card styling with theme colors. Use route optimization icon frontend/public/assets/generated/route-icon.dim_128x128.png for route display, location icons for addresses. Status buttons use orange for 'Mark as Picked Up' and green for 'Mark as Delivered'."
+        },
+        {
+          "path": "frontend/src/components/admin/SystemAnalytics.tsx",
+          "operation": "modify",
+          "description": "Use StatsCard components for all metrics. Add impact analytics icon frontend/public/assets/generated/analytics-icon.dim_128x128.png. Use green color for positive impact metrics (food redistributed, people served)."
+        },
+        {
+          "path": "frontend/src/components/ngo/FeedbackForm.tsx",
+          "operation": "modify",
+          "description": "Apply theme styling: use star icons in orange color for ratings, green submit button. Card-based form container with consistent padding and shadow."
+        }
+      ]
+    }
+  ]
+}

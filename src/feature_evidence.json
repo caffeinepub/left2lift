@@ -1,0 +1,246 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-user-authentication-with-four-distinct-user-roles-hotel-restaurant-ngo-trust-delivery-volunteer-and-admin-use-internet-identity-for-authentication-and-create-a-role-selection-flow-during-first-time-registration",
+      "featureTitle": "Implement user authentication with four distinct user roles: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, and Admin. Use Internet Identity for authentication and create a role selection flow during first-time registration.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/RoleSelectionModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-hotel-panel-with-food-upload-form-capturing-food-type-dropdown-with-common-categories-like-rice-curry-bread-desserts-etc-quantity-in-kilograms-time-since-cooked-in-hours-storage-condition-dropdown-refrigerated-room-temperature-hot-and-pickup-deadline-timestamp-store-submissions-in-backend-with-hotel-id-and-creation-timestamp",
+      "featureTitle": "Create Hotel Panel with food upload form capturing: food type (dropdown with common categories like Rice, Curry, Bread, Desserts, etc.), quantity in kilograms, time since cooked in hours, storage condition (dropdown: Refrigerated, Room Temperature, Hot), and pickup deadline timestamp. Store submissions in backend with hotel ID and creation timestamp.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/hotel/FoodUploadForm.tsx",
+        "frontend/src/pages/HotelPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-hotel-submits-food-donation-automatically-run-ai-spoilage-prediction-and-display-results-if-food-is-marked-unsafe-show-a-warning-message-and-prevent-the-donation-from-being-listed-if-safe-display-remaining-safe-hours-and-proceed-to-ngo-matching",
+      "featureTitle": "After hotel submits food donation, automatically run AI spoilage prediction and display results. If food is marked 'Unsafe', show a warning message and prevent the donation from being listed. If 'Safe', display remaining safe hours and proceed to NGO matching.",
+      "files": [
+        "frontend/src/components/hotel/FoodUploadForm.tsx",
+        "frontend/src/components/hotel/SpoilagePredictionResult.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-ngo-registration-flow-that-captures-organization-name-location-coordinates-latitude-longitude-via-address-input-or-map-picker-food-type-preferences-multi-select-from-same-categories-as-hotel-food-types-and-capacity-in-kilograms-per-day-store-ngo-profiles-in-backend",
+      "featureTitle": "Create NGO registration flow that captures: organization name, location coordinates (latitude/longitude via address input or map picker), food type preferences (multi-select from same categories as hotel food types), and capacity in kilograms per day. Store NGO profiles in backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/NGOSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-ngo-panel-that-displays-incoming-food-donation-requests-matched-to-that-ngo-show-food-details-type-quantity-remaining-safe-hours-hotel-name-pickup-location-provide-accept-and-reject-buttons-for-each-request-update-donation-status-in-backend-when-ngo-responds",
+      "featureTitle": "Create NGO Panel that displays incoming food donation requests matched to that NGO. Show food details (type, quantity, remaining safe hours, hotel name, pickup location). Provide Accept and Reject buttons for each request. Update donation status in backend when NGO responds.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ngo/DonationRequestCard.tsx",
+        "frontend/src/pages/NGOPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-delivery-volunteer-panel-showing-assigned-delivery-tasks-with-pickup-location-hotel-address-delivery-location-ngo-address-food-details-estimated-distance-estimated-travel-time-and-optimized-route-information-provide-mark-as-picked-up-and-mark-as-delivered-status-update-buttons",
+      "featureTitle": "Create Delivery Volunteer Panel showing assigned delivery tasks with: pickup location (hotel address), delivery location (NGO address), food details, estimated distance, estimated travel time, and optimized route information. Provide 'Mark as Picked Up' and 'Mark as Delivered' status update buttons.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+        "frontend/src/pages/VolunteerPanel.tsx",
+        "frontend/src/pages/VolunteerSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-hotel-dashboard-with-analytics-showing-total-donations-submitted-total-kilograms-donated-number-of-successful-deliveries-impact-metrics-estimated-people-fed-based-on-quantity-and-donation-history-list-with-dates-and-statuses",
+      "featureTitle": "Create Hotel Dashboard with analytics showing: total donations submitted, total kilograms donated, number of successful deliveries, impact metrics (estimated people fed based on quantity), and donation history list with dates and statuses.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/hotel/HotelDashboard.tsx",
+        "frontend/src/pages/HotelPanel.tsx",
+        "frontend/src/pages/HotelSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-ngo-dashboard-with-analytics-showing-total-donations-received-total-kilograms-received-number-of-people-served-based-on-received-quantity-and-donation-history-with-pickup-dates-and-hotel-sources",
+      "featureTitle": "Create NGO Dashboard with analytics showing: total donations received, total kilograms received, number of people served (based on received quantity), and donation history with pickup dates and hotel sources.",
+      "files": [
+        "frontend/src/components/ngo/NGODashboard.tsx",
+        "frontend/src/pages/NGOPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-panel-with-user-management-section-listing-all-registered-users-hotels-ngos-volunteers-with-ability-to-view-details-and-deactivate-accounts-food-safety-monitoring-section-showing-all-donations-with-spoilage-predictions-and-flagging-high-risk-submissions-and-system-wide-analytics-dashboard-with-total-platform-statistics-total-food-redistributed-total-users-total-deliveries-food-waste-reduced-in-kg",
+      "featureTitle": "Create Admin Panel with: user management section listing all registered users (hotels, NGOs, volunteers) with ability to view details and deactivate accounts; food safety monitoring section showing all donations with spoilage predictions and flagging high-risk submissions; and system-wide analytics dashboard with total platform statistics (total food redistributed, total users, total deliveries, food waste reduced in kg).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/FoodSafetyMonitoring.tsx",
+        "frontend/src/components/admin/SystemAnalytics.tsx",
+        "frontend/src/components/admin/UserManagementTable.tsx",
+        "frontend/src/pages/AdminPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-ngo-feedback-system-where-ngos-can-rate-and-provide-comments-on-completed-food-donations-quality-quantity-accuracy-packaging-store-feedback-with-ratings-1-5-stars-and-text-comments-linked-to-donation-records-display-average-hotel-rating-on-hotel-profiles",
+      "featureTitle": "Implement NGO feedback system where NGOs can rate and provide comments on completed food donations (quality, quantity accuracy, packaging). Store feedback with ratings (1-5 stars) and text comments linked to donation records. Display average hotel rating on hotel profiles.",
+      "files": [
+        "frontend/src/components/hotel/HotelDashboard.tsx",
+        "frontend/src/components/ngo/DonationRequestCard.tsx",
+        "frontend/src/components/ngo/FeedbackForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-with-warm-community-focused-colors-such-as-greens-for-sustainability-and-oranges-for-warmth-avoiding-blue-and-purple-that-reflects-the-platform-s-mission-of-reducing-food-waste-and-supporting-hunger-relief-use-clean-typography-and-card-based-layouts-that-emphasize-clarity-and-empathy-apply-this-design-consistently-across-all-user-panels-hotel-ngo-delivery-admin-with-appropriate-iconography-for-food-location-and-impact-metrics",
+      "featureTitle": "Design a cohesive visual theme with warm, community-focused colors (such as greens for sustainability and oranges for warmth, avoiding blue and purple) that reflects the platform's mission of reducing food waste and supporting hunger relief. Use clean typography and card-based layouts that emphasize clarity and empathy. Apply this design consistently across all user panels (Hotel, NGO, Delivery, Admin) with appropriate iconography for food, location, and impact metrics.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/SystemAnalytics.tsx",
+        "frontend/src/components/hotel/FoodUploadForm.tsx",
+        "frontend/src/components/hotel/HotelDashboard.tsx",
+        "frontend/src/components/ngo/DonationRequestCard.tsx",
+        "frontend/src/components/ngo/FeedbackForm.tsx",
+        "frontend/src/components/ngo/NGODashboard.tsx",
+        "frontend/src/components/shared/PageLayout.tsx",
+        "frontend/src/components/shared/StatsCard.tsx",
+        "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "kind": "build_request",
+  "title": "Build Left2Lift AI-Powered Food Redistribution Platform",
+  "projectName": "Left2Lift",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement user authentication with four distinct user roles: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, and Admin. Use Internet Identity for authentication and create a role selection flow during first-time registration.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Target Users: 1. Hotels / Restaurants 2. NGOs / Trusts 3. Delivery Volunteers 4. Admin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "First-time users can select their role from four options: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, Admin",
+        "User role is stored in backend and persists across sessions",
+        "Each role has appropriate access controls to their respective dashboards"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create Hotel Panel with food upload form capturing: food type (dropdown with common categories like Rice, Curry, Bread, Desserts, etc.), quantity in kilograms, time since cooked in hours, storage condition (dropdown: Refrigerated, Room Temperature, Hot), and pickup deadline timestamp. Store submissions in backend with hotel ID and creation timestamp.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Hotel logs in. Uploads food details: Food type, Quantity, Cooked time, Storage condition, Pickup deadline"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hotel users see a food upload form with all required fields",
+        "Food type dropdown includes at least 10 common food categories",
+        "Quantity accepts numeric input with kilogram unit",
+        "Time since cooked accepts numeric input in hours",
+        "Storage condition dropdown has three options: Refrigerated, Room Temperature, Hot",
+        "Pickup deadline uses date-time picker",
+        "Form submissions are saved to backend with hotel ID and timestamp"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement AI food spoilage prediction model in backend that evaluates food safety based on food type, temperature/storage condition, and time since cooked. The model should return a safety status (Safe/Unsafe) and estimated remaining safe hours. Use a rule-based ML approach with configurable thresholds: refrigerated food (4-24 hours), room temperature (2-6 hours), hot food (1-4 hours), varying by food type perishability. Store prediction results with each food donation record.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Food Spoilage Prediction Model (Core AI Feature)",
+          "Train a Machine Learning model that predicts: 'Is the food safe for X hours?'",
+          "Example Inputs: Food Type, Temperature (°C), Time since cooked (hours), Storage condition",
+          "Output: Safe / Unsafe, Remaining Safe Hours"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend function accepts food type, storage condition, and time since cooked as inputs",
+        "Function returns safety status as 'Safe' or 'Unsafe'",
+        "Function returns estimated remaining safe hours as a numeric value",
+        "Different food types have appropriate perishability rules (e.g., dairy spoils faster than rice)",
+        "Storage conditions affect spoilage calculations (refrigerated lasts longer than room temperature)",
+        "Prediction results are stored with the food donation record"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "After hotel submits food donation, automatically run AI spoilage prediction and display results. If food is marked 'Unsafe', show a warning message and prevent the donation from being listed. If 'Safe', display remaining safe hours and proceed to NGO matching.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Model: Checks spoilage risk, Approves or warns"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Spoilage prediction runs automatically after food upload form submission",
+        "If prediction returns 'Unsafe', display warning message to hotel user",
+        "Unsafe donations are not added to available listings",
+        "If prediction returns 'Safe', show remaining safe hours to hotel user",
+        "Safe donations proceed to NGO matching step"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create NGO registration flow that captures: organization name, location coordinates (latitude/longitude via address input or map picker), food type preferences (multi-select from same categories as hotel food types), and capacity in kilograms per day. Store NGO profiles in backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Smart NGO Matching System: Instead of manual selection: AI automatically matches: Closest NGO, NGO capacity, Food type preference, Urgency level"
+        ]
+      },
+      "acceptanceCriteria": [
+        "NGO users can register with organization name",
+        "Address input converts to latitude/longitude coordinates",
+        "Food type preferences allow multi-select from same categories as hotel form",
+        "Capacity field accepts numeric input in kilograms per day",
+        "NGO profile is stored in backend with all details"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement AI smart NGO matching algorithm that automatically assigns the best NGO to each safe food donation based on: distance from hotel to NGO (closest first), NGO remaining daily capacity, food type preference match, and urgency level (based on remaining safe hours). Store the matched NGO ID with the donation record.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Smart NGO Matching System: AI automatically matches: Closest NGO, NGO capacity, Food type preference, Urgency level"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Matching algorithm runs automatically for each safe food donation",
+        "Algorithm prioritizes NGOs within closest proximity to hotel",
+        "Algorithm checks NGO daily capacity and excludes NGOs at full capacity",
+        "Algorithm gives preference to NGOs whose food type preferences match the donation",
+        "Algorithm considers urgency (donations with fewer remaining safe hours get faster matches)",
+        "Matched NGO ID is stored with the donation record",
+        "If no suitable NGO is found, donation is marked as unmatched"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create NGO Panel that displays incoming food donation requests matched to that NGO. Show food details (type, quantity, remaining safe hours, hotel name, pickup location). Provide Accept and Reject buttons for each request. Update donation status in backend when NGO responds.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "NGO Panel: Accept/reject request, View pickup ETA"
+        ]
+      },
+      "acceptanceCriteria": [
+        "NGO users see a list of food donations matched to their organization",
+        "Each donation displays food type, quantity, remaining safe hours, hotel name, and pickup address",
+        "Each donation has Accept and Reject action buttons",
+        "Clicking Accept updates donation status to 'Accepted' in backend",
+        "Clicking Reject updates donation status to 'Rejected' and triggers re-matching to another NGO",
+        "Accepted donations move to 'In Progress' section",
+        "Rejected donations disappear from NGO's view"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement route optimization that calculates the shortest delivery path from hotel pickup location to NGO delivery location. Display estimated travel time and distance to delivery volunteers and NGOs. Use a distance calculation algorithm (haversine formula for straight-line distance as a starting point).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Route Optimization: AI finds: Shortest route, Fastest delivery time",
+          "Delivery Partner: Gets optimized route"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend calculates distance between hotel and NGO coordinates",
+        "Estimated travel time is calculated based on distance (e.g., assuming average speed)",
+        "Route information is available via backend query",
+        "Delivery volunteers can view pickup location, delivery location, distance, and estimated time"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create Delivery Volunteer Panel showing assigned delivery tasks with: pickup location (hotel address), delivery location (NGO address), food details, estimated distance, estimated travel time, and optimized route information. Provide 'Mark as Picked Up' and 'Mark as Delivered' status update buttons.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Delivery Partner: Gets optimized route"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Delivery volunteer users see list of assigned delivery tasks",
+        "Each task shows pickup hotel address and delivery NGO address",
+        "Each task displays food type, quantity, and remaining safe hours",
+        "Each task shows calculated distance and estimated travel time",
+        "Tasks have 'Mark as Picked Up' button that updates status to 'In Transit'",
+        "Tasks have 'Mark as Delivered' button that updates status to 'Completed'"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create Hotel Dashboard with analytics showing: total donations submitted, total kilograms donated, number of successful deliveries, impact metrics (estimated people fed based on quantity), and donation history list with dates and statuses.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Hotel Panel: Track donations, Analytics dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hotel users see dashboard with summary statistics",
+        "Dashboard displays total number of donations submitted",
+        "Dashboard shows total kilograms donated (sum of all donations)",
+        "Dashboard shows number of completed deliveries",
+        "Dashboard calculates and displays estimated people fed (e.g., 1 person per 0.5 kg)",
+        "Dashboard includes a history table with date, food type, quantity, status for each donation"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create NGO Dashboard with analytics showing: total donations received, total kilograms received, number of people served (based on received quantity), and donation history with pickup dates and hotel sources.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Impact dashboard updates"
+        ]
+      },
+      "acceptanceCriteria": [
+        "NGO users see dashboard with summary statistics",
+        "Dashboard displays total donations received count",
+        "Dashboard shows total kilograms received (sum of accepted donations)",
+        "Dashboard calculates estimated people served based on received quantity",
+        "Dashboard includes history table showing date, hotel source, food type, quantity, and delivery status"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create Admin Panel with: user management section listing all registered users (hotels, NGOs, volunteers) with ability to view details and deactivate accounts; food safety monitoring section showing all donations with spoilage predictions and flagging high-risk submissions; and system-wide analytics dashboard with total platform statistics (total food redistributed, total users, total deliveries, food waste reduced in kg).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Admin Panel: Manage users, Monitor food safety, Analytics reports"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin users see a user management section",
+        "User management displays list of all users with role, name, registration date",
+        "Admin can view full user profiles",
+        "Admin can deactivate user accounts",
+        "Food safety monitoring section lists all food donations with spoilage status",
+        "High-risk or unsafe donations are visually flagged",
+        "System analytics dashboard shows total food redistributed in kg",
+        "Dashboard shows total users count by role",
+        "Dashboard shows total completed deliveries",
+        "Dashboard shows calculated food waste reduced metric"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement NGO feedback system where NGOs can rate and provide comments on completed food donations (quality, quantity accuracy, packaging). Store feedback with ratings (1-5 stars) and text comments linked to donation records. Display average hotel rating on hotel profiles.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "NGO Panel: Feedback system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After delivery is marked complete, NGO can submit feedback",
+        "Feedback form includes star rating (1-5) for food quality",
+        "Feedback form includes text field for comments",
+        "Feedback is stored in backend linked to donation record",
+        "Hotel dashboard shows average rating from all received feedback",
+        "Individual donations show associated feedback in history"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Implement AI demand prediction feature that analyzes historical donation patterns to predict: which areas/NGOs need more food on specific days, which days of the week have highest surplus from hotels, and trending food types. Display predictions on admin analytics dashboard and use insights to suggest proactive matches.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Demand Prediction (Advanced Feature): AI predicts: Which areas need more food, Which days have more surplus, NGO demand trends"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend analyzes historical donation data to identify patterns",
+        "System identifies NGO areas with highest demand based on accepted donations",
+        "System identifies days of week with highest hotel surplus submissions",
+        "System tracks trending food types being donated most frequently",
+        "Predictions are displayed on admin analytics dashboard",
+        "Insights include recommended actions (e.g., 'Target more hotels in Area X on Fridays')"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Design a cohesive visual theme with warm, community-focused colors (such as greens for sustainability and oranges for warmth, avoiding blue and purple) that reflects the platform's mission of reducing food waste and supporting hunger relief. Use clean typography and card-based layouts that emphasize clarity and empathy. Apply this design consistently across all user panels (Hotel, NGO, Delivery, Admin) with appropriate iconography for food, location, and impact metrics.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette uses warm, community-focused colors like greens and oranges",
+        "Typography is clean and highly readable across all text sizes",
+        "Layout uses card-based components for organizing information",
+        "Icons are used consistently for food items, locations, and statistics",
+        "Design conveys empathy and clarity appropriate for social impact platform",
+        "Visual style is consistent across Hotel, NGO, Delivery, and Admin interfaces"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must be implemented in a single Motoko actor file",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query",
+    "User authentication must use Internet Identity only",
+    "Do not integrate external AI services like OpenAI or Anthropic",
+    "Do not use real-time WebSocket features",
+    "Do not integrate external mapping services APIs (use coordinate-based calculations instead)",
+    "Route optimization should use algorithmic approaches rather than external APIs"
+  ],
+  "nonGoals": [
+    "Integration with third-party food safety certification systems",
+    "Mobile app development (focus on web platform only)",
+    "Payment processing for food donations",
+    "Real-time GPS tracking of delivery volunteers",
+    "SMS or push notifications for delivery updates",
+    "Integration with external logistics platforms",
+    "Multi-language support in initial version",
+    "Blockchain-based donation tracking"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner image showing diverse people sharing food in a community setting with warm lighting (hero-banner.dim_1200x600.png)",
+      "Platform logo combining food and helping hands symbolism with green and orange color scheme (logo.dim_256x256.png)",
+      "Food safety icon representing AI prediction with checkmark and clock elements (food-safety-icon.dim_128x128.png)",
+      "NGO matching icon showing connection between location pins (ngo-matching-icon.dim_128x128.png)",
+      "Route optimization icon with path and location markers (route-icon.dim_128x128.png)",
+      "Impact analytics icon showing upward growth chart (analytics-icon.dim_128x128.png)",
+      "Hotel dashboard illustration showing food donation workflow (hotel-dashboard-bg.dim_800x400.png)",
+      "NGO dashboard illustration showing community service theme (ngo-dashboard-bg.dim_800x400.png)"
+    ],
+    "edits": []
+  }
+}
