@@ -1,0 +1,22 @@
+{
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend operations — volunteer hooks removed, useSubmitFoodDonation no longer accepts assignedVolunteer, useAcceptDonation now takes a plain donationId string matching the backend interface.",
+  "frontend/src/components/ngo/DonationRequests.tsx": "NGO donation requests component that fetches and displays pending and in-progress donations with proper error handling and empty states.",
+  "frontend/src/components/ngo/DonationRequestCard.tsx": "NGO donation request card component — fixed `handleAccept` to pass a plain `donationId` string to `acceptDonation.mutateAsync` instead of the old object shape with `volunteerId`.",
+  "frontend/src/pages/NGOPanel.tsx": "NGO panel page that calls useGetNGOProfile with identity principal converted to string via toString().",
+  "frontend/src/components/admin/SystemAnalytics.tsx": "Admin analytics component displaying system-wide donation statistics and impact metrics calculated from all donations.",
+  "frontend/src/components/admin/UserManagementTable.tsx": "Placeholder component for user management features that are not yet available in the backend.",
+  "frontend/src/components/hotel/FoodUploadForm.tsx": "Hotel food donation form — assignedVolunteer parameter removed from submission to match the updated backend interface.",
+  "frontend/src/components/hotel/HotelDashboard.tsx": "Hotel dashboard displaying donation statistics and history using the correct backend query hook without parameters.",
+  "frontend/src/components/ngo/NGODashboard.tsx": "NGO dashboard showing received donations statistics and history using the correct NGO donation requests hook.",
+  "frontend/src/components/volunteer/DeliveryTaskCard.tsx": "Volunteer delivery task card with pickup/delivery actions using the correct backend mutation hooks and handling the matchedNGOs array properly.",
+  "frontend/src/pages/VolunteerPanel.tsx": "Volunteer panel page displaying assigned, in-transit, and completed deliveries using the correct volunteer assignments hook.",
+  "frontend/src/App.tsx": "Main router setup with routes for hotel, NGO, and admin only — all volunteer routes and imports removed, role switch updated to handle only three roles.",
+  "frontend/src/pages/HotelSetup.tsx": "Hotel registration form using AddressAutocomplete for address input (no lat/lng fields), with internal useNavigate for post-registration redirect instead of an onComplete prop.",
+  "frontend/src/pages/NGOSetup.tsx": "NGO registration form using AddressAutocomplete for address input (no lat/lng fields), food type checkboxes, and internal useNavigate for post-registration redirect instead of an onComplete prop.",
+  "frontend/src/pages/HotelPanel.tsx": "Hotel panel page that calls useGetHotelProfile with identity principal converted to string via toString().",
+  "frontend/src/pages/VolunteerSetup.tsx": "Volunteer registration form that imports useGetVolunteerProfile from useQueries and calls it with principal converted to string.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with stable login button (min-width prevents layout shift) and fixed navigation to /app instead of the non-existent /dashboard route.",
+  "frontend/src/components/RoleSelectionModal.tsx": "Role selection modal showing exactly three options (Hotel/Restaurant, NGO/Trust, Administrator) — volunteer option removed, grid updated to 3 columns.",
+  "frontend/src/components/shared/PageLayout.tsx": "App shell with header navigation and footer — volunteer nav link removed, only hotel/NGO/admin navigation remains.",
+  "frontend/src/components/admin/DeliveryStatusManager.tsx": "Admin component for managing donation delivery statuses — removed references to the non-existent `assignedVolunteer` field and replaced with `acceptedByNGO` display instead."
+}

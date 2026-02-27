@@ -1,0 +1,117 @@
+{
+  "kind": "build_request",
+  "title": "Remove Volunteer Role and All Related Features",
+  "projectName": "Left2Lift",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-24",
+      "text": "Remove the Delivery Volunteer role entirely from the backend. Delete the volunteer user type from the UserRole variant, remove all volunteer-related data types (VolunteerProfile, DeliveryAssignment, etc.), remove all volunteer-specific canister methods (registerVolunteer, getVolunteerTasks, updateDeliveryStatus by volunteer, assignVolunteer, etc.), and remove any volunteer principal ID fields from donation records. Ensure the backend compiles cleanly with only three roles: Hotel, NGO, and Admin.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "keep the same app just remove volenteer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UserRole variant in main.mo has exactly three values: Hotel, NGO, Admin — no Volunteer variant.",
+        "No volunteer profile type or stable variable exists in main.mo.",
+        "No canister method references volunteer registration, volunteer task retrieval, or volunteer-initiated status updates.",
+        "Donation records do not contain a volunteerId or assignedVolunteer field.",
+        "Backend compiles without errors."
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Remove the RoleSelectionModal volunteer option so that first-time users can only select Hotel, NGO, or Admin. Remove the 'volunteer' option from the role selection UI entirely.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "keep the same app just remove volenteer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "RoleSelectionModal shows exactly three role options: Hotel/Restaurant, NGO/Trust, and Admin.",
+        "No volunteer option appears in the role selection flow.",
+        "Selecting a role and submitting works correctly for all three remaining roles."
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Delete the VolunteerPanel page (frontend/src/pages/VolunteerPanel.tsx), VolunteerSetup page (frontend/src/pages/VolunteerSetup.tsx), and all volunteer-specific components (frontend/src/components/volunteer/DeliveryTaskCard.tsx, frontend/src/components/volunteer/RouteMap.tsx). Remove their routes from App.tsx and any navigation links referencing the volunteer panel.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "keep the same app just remove volenteer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No volunteer route exists in the TanStack Router configuration in App.tsx.",
+        "No navigation link to the volunteer panel appears in PageLayout or any other component.",
+        "Visiting any former volunteer URL path does not render a volunteer page.",
+        "No import of VolunteerPanel, VolunteerSetup, DeliveryTaskCard, or RouteMap exists anywhere in the codebase."
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Remove all volunteer-related React Query hooks and mutations from frontend/src/hooks/useQueries.ts — including getVolunteerTasks, markAsPickedUp, markAsDelivered (volunteer-initiated), and any volunteer-specific query keys. Update the AuthenticatedApp redirect logic in App.tsx to only handle three roles: hotel, ngo, and admin.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "keep the same app just remove volenteer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useQueries.ts contains no volunteer-related query or mutation hooks.",
+        "AuthenticatedApp in App.tsx redirects only for hotel, ngo, and admin roles.",
+        "No TypeScript errors related to missing volunteer types or methods."
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Update the Admin Panel to remove any volunteer-specific sections. The user management table should list only hotels and NGOs. Remove any delivery volunteer listings, volunteer deactivation options, and volunteer-related columns from the admin user management view. The DeliveryStatusManager should still allow admins to update donation status directly (since there are no volunteers to do it). The system analytics should not reference volunteer counts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent"
+        ],
+        "quotes": [
+          "keep the same app just remove volenteer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin user management shows only Hotel and NGO users — no volunteer section.",
+        "Admin system analytics has no 'total volunteers' stat.",
+        "DeliveryStatusManager remains functional for admin-driven status updates.",
+        "No TypeScript errors in admin components."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not change any hotel, NGO, or admin functionality — only remove volunteer-related code.",
+    "Do not remove the DeliveryStatusManager from the Admin Panel; admins still need to update donation statuses.",
+    "Do not alter immutable frontend paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Do not redesign the Hotel, NGO, or Admin panels.",
+    "Do not change the authentication flow beyond removing the volunteer role option.",
+    "Do not add any new features or pages.",
+    "Do not modify Google Maps integration in address fields."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

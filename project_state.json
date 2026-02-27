@@ -1,0 +1,343 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Left2Lift - An AI-powered platform connecting hotels and restaurants with NGOs to redistribute surplus food. Features intelligent food spoilage prediction using ML models, smart NGO matching based on location and capacity, route optimization for delivery, and comprehensive impact tracking dashboards for hotels, NGOs, and admins. The volunteer/delivery role is being removed — the platform now has three user roles: Hotel/Restaurant, NGO/Trust, and Admin.",
+  "architectural_notes": [
+    "Backend: Python Flask with REST APIs for ML model integration and business logic",
+    "Frontend: React for dynamic UI with role-based dashboards",
+    "Database: MySQL or Firebase for storing user data, food donations, and analytics",
+    "AI Models: scikit-learn/TensorFlow for spoilage prediction, KNN for NGO matching, deployed via Flask API",
+    "External APIs: Google Maps API for location services and route optimization",
+    "ML pipeline: Food spoilage model using logistic regression/random forest/neural networks with inputs (food type, temperature, time since cooked, storage condition)",
+    "Only three user roles exist: Hotel/Restaurant, NGO/Trust, and Admin — no volunteer/delivery role"
+  ],
+  "known_issues": [
+    "Bug: Food donation requests from hotels are not appearing in NGO panel view. User tested by logging in as both hotel and NGO, posted request from hotel, but the request was not visible in the NGO dashboard. Needs investigation of NGO matching logic and data flow between hotel submission and NGO display.",
+    "Bug: Login screen exhibits shaking/animation issue at login time — needs error investigation.",
+    "UX: Latitude/longitude text inputs should be replaced with address list/dropdown using Google Maps Places API.",
+    "Bug: Removing the volunteer entity/section keeps failing to build — multiple attempts with different phrasings have all resulted in AI build errors."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-with-four-distinct-user-roles-hotel-restaurant-ngo-trust-delivery-volunteer-and-admin-use-internet-identity-for-authentication-and-create-a-role-selection-flow-during-first-time-registration",
+      "title": "Implement user authentication with four distinct user roles: Hotel/Restaurant, NGO/Trust, Delivery Volunteer, and Admin. Use Internet Identity for authentication and create a role selection flow during first-time registration.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-hotel-panel-with-food-upload-form-capturing-food-type-dropdown-with-common-categories-like-rice-curry-bread-desserts-etc-quantity-in-kilograms-time-since-cooked-in-hours-storage-condition-dropdown-refrigerated-room-temperature-hot-and-pickup-deadline-timestamp-store-submissions-in-backend-with-hotel-id-and-creation-timestamp",
+      "title": "Create Hotel Panel with food upload form capturing: food type (dropdown with common categories like Rice, Curry, Bread, Desserts, etc.), quantity in kilograms, time since cooked in hours, storage condition (dropdown: Refrigerated, Room Temperature, Hot), and pickup deadline timestamp. Store submissions in backend with hotel ID and creation timestamp.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-hotel-submits-food-donation-automatically-run-ai-spoilage-prediction-and-display-results-if-food-is-marked-unsafe-show-a-warning-message-and-prevent-the-donation-from-being-listed-if-safe-display-remaining-safe-hours-and-proceed-to-ngo-matching",
+      "title": "After hotel submits food donation, automatically run AI spoilage prediction and display results. If food is marked 'Unsafe', show a warning message and prevent the donation from being listed. If 'Safe', display remaining safe hours and proceed to NGO matching.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-ngo-registration-flow-that-captures-organization-name-location-coordinates-latitude-longitude-via-address-input-or-map-picker-food-type-preferences-multi-select-from-same-categories-as-hotel-food-types-and-capacity-in-kilograms-per-day-store-ngo-profiles-in-backend",
+      "title": "Create NGO registration flow that captures: organization name, location coordinates (latitude/longitude via address input or map picker), food type preferences (multi-select from same categories as hotel food types), and capacity in kilograms per day. Store NGO profiles in backend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-ngo-panel-that-displays-incoming-food-donation-requests-matched-to-that-ngo-show-food-details-type-quantity-remaining-safe-hours-hotel-name-pickup-location-provide-accept-and-reject-buttons-for-each-request-update-donation-status-in-backend-when-ngo-responds",
+      "title": "Create NGO Panel that displays incoming food donation requests matched to that NGO. Show food details (type, quantity, remaining safe hours, hotel name, pickup location). Provide Accept and Reject buttons for each request. Update donation status in backend when NGO responds.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-delivery-volunteer-panel-showing-assigned-delivery-tasks-with-pickup-location-hotel-address-delivery-location-ngo-address-food-details-estimated-distance-estimated-travel-time-and-optimized-route-information-provide-mark-as-picked-up-and-mark-as-delivered-status-update-buttons",
+      "title": "Create Delivery Volunteer Panel showing assigned delivery tasks with: pickup location (hotel address), delivery location (NGO address), food details, estimated distance, estimated travel time, and optimized route information. Provide 'Mark as Picked Up' and 'Mark as Delivered' status update buttons.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-hotel-dashboard-with-analytics-showing-total-donations-submitted-total-kilograms-donated-number-of-successful-deliveries-impact-metrics-estimated-people-fed-based-on-quantity-and-donation-history-list-with-dates-and-statuses",
+      "title": "Create Hotel Dashboard with analytics showing: total donations submitted, total kilograms donated, number of successful deliveries, impact metrics (estimated people fed based on quantity), and donation history list with dates and statuses.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-ngo-dashboard-with-analytics-showing-total-donations-received-total-kilograms-received-number-of-people-served-based-on-received-quantity-and-donation-history-with-pickup-dates-and-hotel-sources",
+      "title": "Create NGO Dashboard with analytics showing: total donations received, total kilograms received, number of people served (based on received quantity), and donation history with pickup dates and hotel sources.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-panel-with-user-management-section-listing-all-registered-users-hotels-ngos-volunteers-with-ability-to-view-details-and-deactivate-accounts-food-safety-monitoring-section-showing-all-donations-with-spoilage-predictions-and-flagging-high-risk-submissions-and-system-wide-analytics-dashboard-with-total-platform-statistics-total-food-redistributed-total-users-total-deliveries-food-waste-reduced-in-kg",
+      "title": "Create Admin Panel with: user management section listing all registered users (hotels, NGOs, volunteers) with ability to view details and deactivate accounts; food safety monitoring section showing all donations with spoilage predictions and flagging high-risk submissions; and system-wide analytics dashboard with total platform statistics (total food redistributed, total users, total deliveries, food waste reduced in kg).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-ngo-feedback-system-where-ngos-can-rate-and-provide-comments-on-completed-food-donations-quality-quantity-accuracy-packaging-store-feedback-with-ratings-1-5-stars-and-text-comments-linked-to-donation-records-display-average-hotel-rating-on-hotel-profiles",
+      "title": "Implement NGO feedback system where NGOs can rate and provide comments on completed food donations (quality, quantity accuracy, packaging). Store feedback with ratings (1-5 stars) and text comments linked to donation records. Display average hotel rating on hotel profiles.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-with-warm-community-focused-colors-such-as-greens-for-sustainability-and-oranges-for-warmth-avoiding-blue-and-purple-that-reflects-the-platform-s-mission-of-reducing-food-waste-and-supporting-hunger-relief-use-clean-typography-and-card-based-layouts-that-emphasize-clarity-and-empathy-apply-this-design-consistently-across-all-user-panels-hotel-ngo-delivery-admin-with-appropriate-iconography-for-food-location-and-impact-metrics",
+      "title": "Design a cohesive visual theme with warm, community-focused colors (such as greens for sustainability and oranges for warmth, avoiding blue and purple) that reflects the platform's mission of reducing food waste and supporting hunger relief. Use clean typography and card-based layouts that emphasize clarity and empathy. Apply this design consistently across all user panels (Hotel, NGO, Delivery, Admin) with appropriate iconography for food, location, and impact metrics.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-the-frontend-ngo-panel-donationrequests-component-correctly-fetches-and-displays-donations-assigned-to-the-logged-in-ngo-s-principal-id-ensure-the-query-filters-donations-by-ngo-id-and-displays-both-pending-and-in-progress-donations-in-their-respective-sections",
+      "title": "Verify that the frontend NGO Panel (DonationRequests component) correctly fetches and displays donations assigned to the logged-in NGO's principal ID. Ensure the query filters donations by NGO ID and displays both pending and in-progress donations in their respective sections.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-delivery-volunteer-panel-so-that-donations-assigned-to-a-volunteer-status-assigned-or-intransit-are-correctly-fetched-and-displayed-investigate-why-the-volunteer-s-principal-id-is-not-matching-assigned-deliveries-ensure-the-backend-query-for-volunteer-tasks-filters-by-the-logged-in-volunteer-s-principal-id-and-that-when-an-ngo-accepts-a-donation-a-volunteer-is-assigned-and-the-donation-becomes-visible-in-their-panel",
+      "title": "Fix the Delivery Volunteer Panel so that donations assigned to a volunteer (status 'assigned' or 'inTransit') are correctly fetched and displayed. Investigate why the volunteer's principal ID is not matching assigned deliveries — ensure the backend query for volunteer tasks filters by the logged-in volunteer's principal ID, and that when an NGO accepts a donation, a volunteer is assigned and the donation becomes visible in their panel.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-all-latitude-longitude-text-input-fields-in-ngosetup-and-hotelsetup-registration-forms-with-a-searchable-address-input-backed-by-the-google-maps-places-autocomplete-api-remove-the-raw-coordinate-fields-entirely-parse-the-selected-place-to-extract-a-display-address-string-and-store-it-derive-coordinates-from-the-place-geometry-for-backend-compatibility",
+      "title": "Replace all latitude/longitude text input fields in NGOSetup and HotelSetup registration forms with a searchable address input backed by the Google Maps Places Autocomplete API. Remove the raw coordinate fields entirely. Parse the selected place to extract a display address string and store it; derive coordinates from the place geometry for backend compatibility.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-delivery-volunteer-panel-display-an-embedded-google-maps-route-map-for-each-delivery-task-showing-the-optimized-driving-route-from-the-hotel-pickup-address-to-the-ngo-delivery-address-use-the-google-maps-directions-api-or-maps-embed-api-with-directions-mode-to-render-the-route-show-estimated-distance-and-estimated-travel-time-derived-from-the-directions-api-response-replacing-the-current-haversine-based-estimates",
+      "title": "In the Delivery Volunteer Panel, display an embedded Google Maps route map for each delivery task showing the optimized driving route from the hotel pickup address to the NGO delivery address. Use the Google Maps Directions API (or Maps Embed API with directions mode) to render the route. Show estimated distance and estimated travel time derived from the Directions API response, replacing the current Haversine-based estimates.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-that-delivery-status-updates-made-by-the-admin-are-persisted-in-the-backend-and-reflected-in-real-time-or-on-next-fetch-for-all-user-roles-hotel-ngo-and-delivery-volunteer-panels-each-panel-s-donation-history-and-task-list-should-display-the-latest-delivery-status-set-by-either-the-volunteer-or-the-admin-without-requiring-re-login",
+      "title": "Ensure that delivery status updates made by the Admin are persisted in the backend and reflected in real time (or on next fetch) for all user roles — Hotel, NGO, and Delivery Volunteer panels. Each panel's donation history and task list should display the latest delivery status set by either the volunteer or the admin, without requiring re-login.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-login-screen-shaking-animation-bug-investigate-the-loginbutton-component-and-the-internet-identity-authentication-flow-for-css-transitions-or-animation-triggers-that-cause-the-screen-to-shake-or-jitter-during-login-remove-or-correct-the-faulty-animation-and-ensure-error-states-failed-login-loading-are-displayed-as-static-stable-ui-messages-without-layout-shifts",
+      "title": "Fix the login screen shaking/animation bug. Investigate the LoginButton component and the Internet Identity authentication flow for CSS transitions or animation triggers that cause the screen to shake or jitter during login. Remove or correct the faulty animation, and ensure error states (failed login, loading) are displayed as static, stable UI messages without layout shifts.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-roleselectionmodal-volunteer-option-so-that-first-time-users-can-only-select-hotel-ngo-or-admin-remove-the-volunteer-option-from-the-role-selection-ui-entirely",
+      "title": "Remove the RoleSelectionModal volunteer option so that first-time users can only select Hotel, NGO, or Admin. Remove the 'volunteer' option from the role selection UI entirely.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-delete-the-volunteerpanel-page-frontend-src-pages-volunteerpanel-tsx-volunteersetup-page-frontend-src-pages-volunteersetup-tsx-and-all-volunteer-specific-components-frontend-src-components-volunteer-deliverytaskcard-tsx-frontend-src-components-volunteer-routemap-tsx-remove-their-routes-from-app-tsx-and-any-navigation-links-referencing-the-volunteer-panel",
+      "title": "Delete the VolunteerPanel page (frontend/src/pages/VolunteerPanel.tsx), VolunteerSetup page (frontend/src/pages/VolunteerSetup.tsx), and all volunteer-specific components (frontend/src/components/volunteer/DeliveryTaskCard.tsx, frontend/src/components/volunteer/RouteMap.tsx). Remove their routes from App.tsx and any navigation links referencing the volunteer panel.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-all-volunteer-related-react-query-hooks-and-mutations-from-frontend-src-hooks-usequeries-ts-including-getvolunteertasks-markaspickedup-markasdelivered-volunteer-initiated-and-any-volunteer-specific-query-keys-update-the-authenticatedapp-redirect-logic-in-app-tsx-to-only-handle-three-roles-hotel-ngo-and-admin",
+      "title": "Remove all volunteer-related React Query hooks and mutations from frontend/src/hooks/useQueries.ts — including getVolunteerTasks, markAsPickedUp, markAsDelivered (volunteer-initiated), and any volunteer-specific query keys. Update the AuthenticatedApp redirect logic in App.tsx to only handle three roles: hotel, ngo, and admin.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Hotel panel with food upload, AI safety check, donation tracking, and analytics dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "NGO panel with accept/reject requests, pickup ETA view, and feedback system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Admin panel for user management, food safety monitoring, and analytics reports",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "AI food spoilage prediction model using ML (food type, temperature, time, storage condition inputs)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "AI smart NGO matching system based on location, capacity, food type preference, and urgency",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "AI route optimization for delivery using graph algorithms and maps API",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "AI demand prediction for food surplus patterns and NGO demand trends",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "User authentication and role-based access for hotels, NGOs, delivery volunteers, and admin",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Impact tracking and analytics dashboard showing food waste reduction and donation metrics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement AI food spoilage prediction model in backend that evaluates food safety based on food type, temperature/storage condition, and time since cooked. The model should return a safety status (Safe/Unsafe) and estimated remaining safe hours. Use a rule-based ML approach with configurable thresholds: refrigerated food (4-24 hours), room temperature (2-6 hours), hot food (1-4 hours), varying by food type perishability. Store prediction results with each food donation record.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement AI smart NGO matching algorithm that automatically assigns the best NGO to each safe food donation based on: distance from hotel to NGO (closest first), NGO remaining daily capacity, food type preference match, and urgency level (based on remaining safe hours). Store the matched NGO ID with the donation record.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Implement route optimization that calculates the shortest delivery path from hotel pickup location to NGO delivery location. Display estimated travel time and distance to delivery volunteers and NGOs. Use a distance calculation algorithm (haversine formula for straight-line distance as a starting point).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Implement AI demand prediction feature that analyzes historical donation patterns to predict: which areas/NGOs need more food on specific days, which days of the week have highest surplus from hotels, and trending food types. Display predictions on admin analytics dashboard and use insights to suggest proactive matches.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Debug and fix the NGO matching and assignment logic in the backend to ensure that when a hotel submits a food donation with 'Safe' spoilage prediction status, the donation is automatically matched to appropriate NGOs and becomes visible in their NGO Panel donation requests list. Verify that the matching algorithm runs after spoilage prediction and correctly assigns NGO IDs based on distance, capacity, food type preferences, and urgency.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Add backend logging or return detailed status information for the food donation submission flow to help diagnose whether donations are being created, whether spoilage prediction is running, and whether NGO matching is executing successfully. Include donation ID, spoilage status, and matched NGO IDs in the response.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Fix: Delivery volunteer panel not showing assigned delivery requests/tasks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Replace latitude/longitude EditText fields with address dropdown/list picker using Google Maps API for address selection across registration and donation forms",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Generate and display optimized route in delivery volunteer panel using Google Maps API based on pickup and delivery addresses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Delivery status updates added by admin should be visible to all roles (hotel, NGO, volunteer)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Fix: Login screen shaking/animation error at login time",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Remove the delivery volunteer entity, role, panel, and all related features from the app. Keep only three user roles: Hotel/Restaurant, NGO/Trust, and Admin.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Remove the Delivery Volunteer role entirely from the backend. Delete the volunteer user type from the UserRole variant, remove all volunteer-related data types (VolunteerProfile, DeliveryAssignment, etc.), remove all volunteer-specific canister methods (registerVolunteer, getVolunteerTasks, updateDeliveryStatus by volunteer, assignVolunteer, etc.), and remove any volunteer principal ID fields from donation records. Ensure the backend compiles cleanly with only three roles: Hotel, NGO, and Admin.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Update the Admin Panel to remove any volunteer-specific sections. The user management table should list only hotels and NGOs. Remove any delivery volunteer listings, volunteer deactivation options, and volunteer-related columns from the admin user management view. The DeliveryStatusManager should still allow admins to update donation status directly (since there are no volunteers to do it). The system analytics should not reference volunteer counts.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Left2Lift",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

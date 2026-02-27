@@ -1,0 +1,67 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-roleselectionmodal-volunteer-option-so-that-first-time-users-can-only-select-hotel-ngo-or-admin-remove-the-volunteer-option-from-the-role-selection-ui-entirely",
+      "featureTitle": "Remove the RoleSelectionModal volunteer option so that first-time users can only select Hotel, NGO, or Admin. Remove the 'volunteer' option from the role selection UI entirely.",
+      "files": [
+        "frontend/src/components/RoleSelectionModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-delete-the-volunteerpanel-page-frontend-src-pages-volunteerpanel-tsx-volunteersetup-page-frontend-src-pages-volunteersetup-tsx-and-all-volunteer-specific-components-frontend-src-components-volunteer-deliverytaskcard-tsx-frontend-src-components-volunteer-routemap-tsx-remove-their-routes-from-app-tsx-and-any-navigation-links-referencing-the-volunteer-panel",
+      "featureTitle": "Delete the VolunteerPanel page (frontend/src/pages/VolunteerPanel.tsx), VolunteerSetup page (frontend/src/pages/VolunteerSetup.tsx), and all volunteer-specific components (frontend/src/components/volunteer/DeliveryTaskCard.tsx, frontend/src/components/volunteer/RouteMap.tsx). Remove their routes from App.tsx and any navigation links referencing the volunteer panel.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/shared/PageLayout.tsx",
+        "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+        "frontend/src/components/volunteer/RouteMap.tsx",
+        "frontend/src/pages/VolunteerPanel.tsx",
+        "frontend/src/pages/VolunteerSetup.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-all-volunteer-related-react-query-hooks-and-mutations-from-frontend-src-hooks-usequeries-ts-including-getvolunteertasks-markaspickedup-markasdelivered-volunteer-initiated-and-any-volunteer-specific-query-keys-update-the-authenticatedapp-redirect-logic-in-app-tsx-to-only-handle-three-roles-hotel-ngo-and-admin",
+      "featureTitle": "Remove all volunteer-related React Query hooks and mutations from frontend/src/hooks/useQueries.ts — including getVolunteerTasks, markAsPickedUp, markAsDelivered (volunteer-initiated), and any volunteer-specific query keys. Update the AuthenticatedApp redirect logic in App.tsx to only handle three roles: hotel, ngo, and admin.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

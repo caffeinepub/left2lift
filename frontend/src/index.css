@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(0.99 0.002 240);
+    --foreground: oklch(0.15 0.02 240);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.15 0.02 240);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.15 0.02 240);
+
+    --primary: oklch(0.52 0.18 145);
+    --primary-foreground: oklch(0.99 0.002 145);
+
+    --secondary: oklch(0.94 0.01 240);
+    --secondary-foreground: oklch(0.25 0.02 240);
+
+    --muted: oklch(0.96 0.005 240);
+    --muted-foreground: oklch(0.55 0.02 240);
+
+    --accent: oklch(0.94 0.04 145);
+    --accent-foreground: oklch(0.25 0.08 145);
+
+    --destructive: oklch(0.55 0.22 25);
+    --destructive-foreground: oklch(0.99 0.002 25);
+
+    --border: oklch(0.90 0.005 240);
+    --input: oklch(0.90 0.005 240);
+    --ring: oklch(0.52 0.18 145);
+
+    --radius: 0.625rem;
+
+    --success: oklch(0.55 0.18 145);
+    --warning: oklch(0.72 0.18 75);
+  }
+
+  .dark {
+    --background: oklch(0.12 0.01 240);
+    --foreground: oklch(0.95 0.005 240);
+
+    --card: oklch(0.16 0.01 240);
+    --card-foreground: oklch(0.95 0.005 240);
+
+    --popover: oklch(0.16 0.01 240);
+    --popover-foreground: oklch(0.95 0.005 240);
+
+    --primary: oklch(0.62 0.18 145);
+    --primary-foreground: oklch(0.12 0.01 145);
+
+    --secondary: oklch(0.22 0.01 240);
+    --secondary-foreground: oklch(0.90 0.005 240);
+
+    --muted: oklch(0.20 0.01 240);
+    --muted-foreground: oklch(0.60 0.01 240);
+
+    --accent: oklch(0.22 0.04 145);
+    --accent-foreground: oklch(0.85 0.08 145);
+
+    --destructive: oklch(0.60 0.22 25);
+    --destructive-foreground: oklch(0.99 0.002 25);
+
+    --border: oklch(0.25 0.01 240);
+    --input: oklch(0.25 0.01 240);
+    --ring: oklch(0.62 0.18 145);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Prevent layout shifts during auth */
+  button {
+    @apply transition-colors;
+  }
+
+  /* Remove any shake/jitter animations from auth elements */
+  .auth-container,
+  .login-section {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Google Maps autocomplete dropdown z-index fix */
+.pac-container {
+  z-index: 9999 !important;
+  border-radius: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  font-family: inherit;
+}
+
+.pac-item {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.pac-item:hover {
+  background-color: oklch(0.96 0.005 240);
+}
+
+.pac-item-selected {
+  background-color: oklch(0.94 0.04 145);
+}
+
+.pac-icon {
+  display: none;
+}
+
+.pac-item-query {
+  font-size: 0.875rem;
+  color: oklch(0.15 0.02 240);
+}

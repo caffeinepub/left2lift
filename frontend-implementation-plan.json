@@ -1,0 +1,103 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove Volunteer Role and All Related Features",
+  "requirements": [
+    {
+      "id": "REQ-25",
+      "summary": "Remove volunteer option from role selection modal so users can only select Hotel, NGO, or Admin",
+      "acceptanceCriteria": [
+        "RoleSelectionModal shows exactly three role options: Hotel/Restaurant, NGO/Trust, and Admin.",
+        "No volunteer option appears in the role selection flow.",
+        "Selecting a role and submitting works correctly for all three remaining roles."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RoleSelectionModal.tsx",
+          "operation": "modify",
+          "description": "Remove the 'volunteer' role option from the role selection UI. Update the role options array to include only 'hotel', 'ngo', and 'admin'. Remove any volunteer-related state, handlers, or UI elements. Ensure the form submission logic only handles the three remaining roles."
+        }
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "summary": "Delete volunteer pages, components, and remove their routes from the application",
+      "acceptanceCriteria": [
+        "No volunteer route exists in the TanStack Router configuration in App.tsx.",
+        "No navigation link to the volunteer panel appears in PageLayout or any other component.",
+        "Visiting any former volunteer URL path does not render a volunteer page.",
+        "No import of VolunteerPanel, VolunteerSetup, DeliveryTaskCard, or RouteMap exists anywhere in the codebase."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/VolunteerPanel.tsx",
+          "operation": "delete",
+          "description": "Delete the VolunteerPanel page component entirely as it is no longer needed."
+        },
+        {
+          "path": "frontend/src/pages/VolunteerSetup.tsx",
+          "operation": "delete",
+          "description": "Delete the VolunteerSetup registration page component entirely as it is no longer needed."
+        },
+        {
+          "path": "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+          "operation": "delete",
+          "description": "Delete the volunteer-specific DeliveryTaskCard component entirely as it is no longer needed."
+        },
+        {
+          "path": "frontend/src/components/volunteer/RouteMap.tsx",
+          "operation": "delete",
+          "description": "Delete the volunteer-specific RouteMap component entirely as it is no longer needed."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove all volunteer-related routes from the TanStack Router configuration. Delete the volunteer-panel and volunteer-setup route definitions. Update the AuthenticatedApp redirect logic to only handle three roles: 'hotel', 'ngo', and 'admin'. Remove all imports of VolunteerPanel and VolunteerSetup components."
+        },
+        {
+          "path": "frontend/src/components/shared/PageLayout.tsx",
+          "operation": "modify",
+          "description": "Remove any navigation links to the volunteer panel from the header navigation. Update the role-based navigation logic to only render links for hotel, NGO, and admin roles. Ensure no volunteer-related navigation items remain."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Remove all volunteer-related React Query hooks and mutations from useQueries.ts",
+      "acceptanceCriteria": [
+        "useQueries.ts contains no volunteer-related query or mutation hooks.",
+        "AuthenticatedApp in App.tsx redirects only for hotel, ngo, and admin roles.",
+        "No TypeScript errors related to missing volunteer types or methods."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Remove all volunteer-related React Query hooks and mutations including getVolunteerTasks, markAsPickedUp, markAsDelivered (volunteer-initiated), and any volunteer-specific query keys. Remove imports of volunteer-related backend methods. Ensure all remaining hooks (hotel, NGO, admin) continue to function correctly."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Update Admin Panel to remove volunteer-specific sections while retaining admin delivery management",
+      "acceptanceCriteria": [
+        "Admin user management shows only Hotel and NGO users — no volunteer section.",
+        "Admin system analytics has no 'total volunteers' stat.",
+        "DeliveryStatusManager remains functional for admin-driven status updates.",
+        "No TypeScript errors in admin components."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/SystemAnalytics.tsx",
+          "operation": "modify",
+          "description": "Remove any volunteer-related statistics from the analytics dashboard. Ensure the component only displays stats for hotels, NGOs, total donations, food redistributed, and completed deliveries. Do not add or reference a 'total volunteers' stat."
+        },
+        {
+          "path": "frontend/src/components/admin/UserManagementTable.tsx",
+          "operation": "modify",
+          "description": "Update the user management table to list only Hotel and NGO users. Remove any volunteer-specific columns, filters, or action buttons. Remove any volunteer deactivation or management features. Ensure the component only handles hotel and NGO user data."
+        }
+      ]
+    }
+  ]
+}

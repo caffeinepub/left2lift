@@ -1,0 +1,102 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T15:00:39.357Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-24",
+        "summary": "Remove the Delivery Volunteer role entirely from the backend. Delete the volunteer user type from the UserRole variant, remove all volunteer-related data types (VolunteerProfile, DeliveryAssignment, etc.), remove all volunteer-specific canister methods (registerVolunteer, getVolunteerTasks, updateDeliveryStatus by volunteer, assignVolunteer, etc.), and remove any volunteer principal ID fields from donation records. Ensure the backend compiles cleanly with only three roles: Hotel, NGO, and Admin.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-25",
+        "summary": "Remove the RoleSelectionModal volunteer option so that first-time users can only select Hotel, NGO, or Admin. Remove the 'volunteer' option from the role selection UI entirely.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RoleSelectionModal.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/RoleSelectionModal.tsx"
+        ]
+      },
+      {
+        "id": "REQ-26",
+        "summary": "Delete the VolunteerPanel page (frontend/src/pages/VolunteerPanel.tsx), VolunteerSetup page (frontend/src/pages/VolunteerSetup.tsx), and all volunteer-specific components (frontend/src/components/volunteer/DeliveryTaskCard.tsx, frontend/src/components/volunteer/RouteMap.tsx). Remove their routes from App.tsx and any navigation links referencing the volunteer panel.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/VolunteerPanel.tsx",
+          "frontend/src/pages/VolunteerSetup.tsx",
+          "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+          "frontend/src/components/volunteer/RouteMap.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/shared/PageLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/VolunteerPanel.tsx",
+          "frontend/src/pages/VolunteerSetup.tsx",
+          "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+          "frontend/src/components/volunteer/RouteMap.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/shared/PageLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-27",
+        "summary": "Remove all volunteer-related React Query hooks and mutations from frontend/src/hooks/useQueries.ts — including getVolunteerTasks, markAsPickedUp, markAsDelivered (volunteer-initiated), and any volunteer-specific query keys. Update the AuthenticatedApp redirect logic in App.tsx to only handle three roles: hotel, ngo, and admin.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-28",
+        "summary": "Update the Admin Panel to remove any volunteer-specific sections. The user management table should list only hotels and NGOs. Remove any delivery volunteer listings, volunteer deactivation options, and volunteer-related columns from the admin user management view. The DeliveryStatusManager should still allow admins to update donation status directly (since there are no volunteers to do it). The system analytics should not reference volunteer counts.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/admin/SystemAnalytics.tsx",
+          "frontend/src/components/admin/UserManagementTable.tsx"
+        ],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/RoleSelectionModal.tsx",
+    "frontend/src/components/admin/DeliveryStatusManager.tsx",
+    "frontend/src/components/hotel/FoodUploadForm.tsx",
+    "frontend/src/components/ngo/DonationRequestCard.tsx",
+    "frontend/src/components/shared/PageLayout.tsx",
+    "frontend/src/components/volunteer/DeliveryTaskCard.tsx",
+    "frontend/src/components/volunteer/RouteMap.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/VolunteerPanel.tsx",
+    "frontend/src/pages/VolunteerSetup.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
